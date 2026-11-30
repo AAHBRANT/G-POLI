@@ -107,7 +107,7 @@ export default async function Home() {
           <p className="text-sm text-black/50">Normas publicadas para você.</p>
         </div>
 
-        {/* decoração de Natal: só liga de 1º/12 a 6/1 */}
+        {/* decoração de Natal: só liga de 1º/12 a 26/12 */}
         <NeveNatal />
         <section className="rounded-2xl liquid relative p-5">
           <BolaNatal topo={-8} direita={90} reflexo="#ebe9ad" />
@@ -184,7 +184,7 @@ export default async function Home() {
         </div>
       </div>
 
-      {/* decoração de Natal: só liga de 1º/12 a 6/1 */}
+      {/* decoração de Natal: só liga de 1º/12 a 26/12 */}
       <NeveNatal />
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         {cards.map((c, i) => (

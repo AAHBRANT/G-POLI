@@ -27,13 +27,13 @@ const PIVO_Y = 4;
 const RAIO_PENDULO = 100; // distância do alfinete ao centro da esfera (viewBox)
 
 /**
- * Período de Natal: de 1º/12 até 6/1 (Dia de Reis), pelo relógio do usuário. Assim o código pode
+ * Período de Natal: de 1º/12 até 26/12 (decisão do usuário, 30/11/2026), pelo relógio do usuário. Assim o código pode
  * ir para o ar antes e a decoração aparece e some sozinha. `?natal=1` força ligar (teste local).
  */
 export function epocaDeNatal(agora = new Date()) {
   if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('natal') === '1') return true;
   const mes = agora.getMonth(); // 0 = janeiro, 11 = dezembro
-  return mes === 11 || (mes === 0 && agora.getDate() <= 6);
+  return mes === 11 && agora.getDate() <= 26;
 }
 
 function reduzirMovimento() {
@@ -57,14 +57,15 @@ type PropsBola = {
   direita?: number;
   /** cor do ambiente refletida na lateral do vidro (ex.: a cor do card onde ela está) */
   reflexo?: string;
-  /** 5 tons do vidro, do brilho à borda (padrão: oliva/bege G-POLI) */
+  /** 5 tons do vidro, do brilho à borda (padrão: vermelho natalino) */
   vidro?: [string, string, string, string, string];
   /** cor da contraluz na borda de baixo */
   contraluz?: string;
 };
 
-// G-POLI (identidade bege + tinta oliva, sem vinho): vidro oliva escuro com brilho bege
-const VIDRO_VINHO: [string, string, string, string, string] = ['#f8f7e4', '#8c8a52', '#2e2d12', '#15140a', '#000000'];
+// Vermelho natalino (decisão do usuário, 30/11/2026: bola vermelha em todos os sistemas). Não é o
+// vinho da marca — é a cor clássica do enfeite, só na decoração temporária.
+const VIDRO_VINHO: [string, string, string, string, string] = ['#ffb4a8', '#ff3b30', '#c8102e', '#8b0000', '#300000'];
 
 /** Liga só no período de Natal, decidido no navegador depois de montar. */
 const semAssinatura = () => () => {};
@@ -79,7 +80,7 @@ export function BolaNatal(props: PropsBola) {
   return ativo ? <BolaNatalAnimada {...props} /> : null;
 }
 
-function BolaNatalAnimada({ topo = -2, direita = 123, reflexo = '#3fbf8f', vidro = VIDRO_VINHO, contraluz = '#ebe9ad' }: PropsBola) {
+function BolaNatalAnimada({ topo = -2, direita = 123, reflexo = '#3fbf8f', vidro = VIDRO_VINHO, contraluz = '#ff6b5e' }: PropsBola) {
   const posicao = { top: topo, right: direita - 45 };
   const hasteRef = useRef<HTMLDivElement>(null);
   const esferaRef = useRef<HTMLDivElement>(null);
