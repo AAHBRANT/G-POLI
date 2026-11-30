@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getUsuarioAtual, podeCriarPolitica, filtroVisibilidade, veAlertasDeQualidade } from "@/lib/auth/usuario";
 import { clausulaAlerta } from "@/lib/politica/biblioteca";
 import CriarDocumentoMenu from "@/components/politica/CriarDocumentoMenu";
+import { BolaNatal, NeveNatal } from "@/components/EnfeiteNatal";
 import { nivelUrgenciaPendencia, classesUrgenciaPendencia } from "@/lib/politica/lembretesPendentes";
 
 export const dynamic = "force-dynamic";
@@ -106,7 +107,10 @@ export default async function Home() {
           <p className="text-sm text-black/50">Normas publicadas para você.</p>
         </div>
 
+        {/* decoração de Natal: só liga de 1º/12 a 26/12 */}
+        <NeveNatal />
         <section className="rounded-2xl liquid relative p-5">
+          <BolaNatal topo={-8} direita={90} reflexo="#ebe9ad" />
           <h2 className="mb-3 text-sm font-semibold text-black/80">
             Aguardando sua ciência {pendentesCiencia.length > 0 && `(${pendentesCiencia.length})`}
           </h2>
@@ -180,9 +184,12 @@ export default async function Home() {
         </div>
       </div>
 
+      {/* decoração de Natal: só liga de 1º/12 a 26/12 */}
+      <NeveNatal />
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-        {cards.map((c) => (
-          <Link key={c.titulo} href={c.href} className={`liquid relative rounded-2xl ${c.bg} p-4 transition hover:-translate-y-0.5`}>
+        {cards.map((c, i) => (
+          <Link key={c.titulo} href={c.href} className={`liquid relative rounded-2xl ${c.bg} p-4 transition hover:-translate-y-0.5 ${i === 0 ? "z-10" : ""}`}>
+            {i === 0 && <BolaNatal topo={-8} direita={70} reflexo="#ebe9ad" />}
             <div className="flex items-center justify-between">
               <div className="text-xs text-black/50">{c.titulo}</div>
               <Icone path={c.icone} className={c.cor} />
